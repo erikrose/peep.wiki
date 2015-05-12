@@ -32,7 +32,10 @@ Cons
 Questions
 `````````
 
-* Does ``subdirectory`` work with non-URLs at the moment: ``foo=1.2#subdirectory=bar``? If not, we'll have to extend the parser. In that case, I would like to consider replacing # with " " for non-URL reqs, for readability.
+* Does ``subdirectory`` work with non-URLs at the moment: ``foo=1.2#subdirectory=bar``? If not, we'll have to extend the parser. In that case, I would like to consider replacing # with " " for non-URL reqs, for readability::
+
+    foo==1.2.3 sha256=abcdef
+
 * Commas or multiple querystring params for multiple hashes? I favor commas because they're shorter and easier for humans to make sense of. Only web developers know about multi-valued query string params, most uses won't be in URLs anyway, and even URLs don't have query string params in their fragments. Also, there's the pathological second-hash-is-easy-to-miss case of http://example.com/package-1.2.3.tar.gz#sha256=66e7e9fe1dc9b0e84596127c64e3205854293101&egg=subdir&subdirectory=subdir_path&sha256=bdb53baa90cf794d54092532b66cae259aa420ed.
 
 Other
@@ -43,7 +46,3 @@ Other
 * "pip hash", like "peep hash", should exist. It's easy and useful. It should default to using the best-practice hash of the day: sha256 for now.
 * We'll use "standard" hex representations of hashes, not the crazy PEP 427 one from wheels. That way, people can use existing tools like openssl to compute hashes if they want.
 * Put "Watch out for setup_requires" in the docs.
-
-What about... ::
-
-    foo==1.2.3 sha256=abcdef
