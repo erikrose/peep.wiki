@@ -27,7 +27,7 @@ Pros
 Cons
 ````
 
-* A little hard to read. A space would be more readable than "#" in reqs files, but commandline parsing would be harder, or we'd have to require users to put quotes around hashed reqs, a la ``pip install 'foo=1.2.3 sha256=abcde' bar=4.5``.
+* A little hard to read. A space would be more readable than "#" in reqs files, but commandline parsing would be harder, or we'd have to require users to put quotes around hashed reqs, a la ``pip install 'foo==1.2.3 sha256=abcde' bar==4.5``.
 
 Questions
 `````````
