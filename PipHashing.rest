@@ -1,0 +1,49 @@
+Secure Mode
+-----------
+
+If you specify a hash for any requirement in a reqs file, that turns on Secure Mode. (This is not the case when passing requirements on the commandline.) Automatic activation means that, in sufficiently up-to-date pips, someone would have to expressly pass --ignore-hashes to be unsafe. (I'm not even sure we should have such an option. It wouldn't be a bad thing to make them edit their reqs file.)
+
+In Secure Mode...
+
+* Hashes are required for all requirements. This makes it failsafe; we can always add an option later to relax this if somebody wants to trust their internal server, for example.
+* --no-deps is on. Otherwise, untrusted code can come in as dependencies, and the hashes mean nothing.
+* Non-== reqs throw an error. Ideally, we would raise this error before installing anything, just to be prompt.
+
+
+Syntax
+------
+
+::
+
+    foo==1.2.3#sha256=66e7e9fe1dc9b0e84596127c64e3205854293101,bdb53baa90cf794d54092532b66cae259aa420ed
+
+Pros
+````
+
+* Can specify hash on the commandline::
+
+    pip install SomePackage[PDF]==3.0#sha256=abcdef OtherPackage==1.2#sha256=abcdef
+
+Cons
+````
+
+* A little hard to read. A space would be more readable than "#" in reqs files, but commandline parsing would be harder, or we'd have to require users to put quotes around hashed reqs, a la ``pip install 'foo=1.2.3 sha256=abcde' bar=4.5``.
+
+Questions
+`````````
+
+* Does ``subdirectory`` work with non-URLs at the moment: ``foo=1.2#subdirectory=bar``? If not, we'll have to extend the parser. In that case, I would like to consider replacing # with " " for non-URL reqs, for readability.
+* Commas or multiple querystring params for multiple hashes? I favor commas because they're shorter and easier for humans to make sense of. Only web developers know about multi-valued query string params, most uses won't be in URLs anyway, and even URLs don't have query string params in their fragments. Also, there's the pathological second-hash-is-easy-to-miss case of http://example.com/package-1.2.3.tar.gz#sha256=66e7e9fe1dc9b0e84596127c64e3205854293101&egg=subdir&subdirectory=subdir_path&sha256=bdb53baa90cf794d54092532b66cae259aa420ed.
+
+Other
+`````
+
+* Add an error message if somebody uses an md5 hash. That almost certainly got in there by accident, from pasting a URL from PyPI, and it's not strong enough to give much security.
+* Later, we can add freeze-with-requirements functionality to pip. "pip freeze --hash" seems to be consistent with the form of the existing pip freeze options and shorter than "--hashes".
+* "pip hash", like "peep hash", should exist. It's easy and useful. It should default to using the best-practice hash of the day: sha256 for now.
+* We'll use "standard" hex representations of hashes, not the crazy PEP 427 one from wheels. That way, people can use existing tools like openssl to compute hashes if they want.
+* Put "Watch out for setup_requires" in the docs.
+
+What about... ::
+
+    foo==1.2.3 sha256=abcdef
