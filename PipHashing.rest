@@ -1,7 +1,7 @@
 Secure Mode
 -----------
 
-If you specify a hash for any requirement in a reqs file, that turns on Secure Mode. (This is not the case when passing requirements on the commandline.) Automatic activation means that, in sufficiently up-to-date pips, someone would have to expressly pass --ignore-hashes to be unsafe. (I'm not even sure we should have such an option. It wouldn't be a bad thing to make them edit their reqs file.)
+If you specify a hash for any requirement in a reqs file (or on the command line?), that turns on Secure Mode. Automatic activation means that, in sufficiently up-to-date pips, someone would have to expressly pass --ignore-hashes to be unsafe. (I'm not even sure we should have such an option. It wouldn't be a bad thing to make them edit their reqs file.)
 
 In Secure Mode...
 
