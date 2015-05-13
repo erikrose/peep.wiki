@@ -41,8 +41,7 @@ Questions
 
     foo==1.2.3 --sha256=abc123 --sha256=def456 --something=else
     http://example.com/package-1.2.3.zip --egg=package --sha256=ghi789
-
- Then we regain synergies with the CLI: you don't have to learn 2 representations for things, and you can paste things back and force. Anything that's not already a commandline flag (--egg) could be added. We don't need to invent any new syntax. CLI flags have long-proven flexibility for representing a wide range of data. Multi-line spellings would be representable via \, a convention everyone already knows.
+Then we regain synergies with the CLI: you don't have to learn 2 representations for things, and you can paste things back and force. Anything that's not already a commandline flag (--egg) could be added. We don't need to invent any new syntax. CLI flags have long-proven flexibility for representing a wide range of data. Multi-line spellings would be representable via \, a convention everyone already knows.
 
 Other
 `````
