@@ -37,6 +37,12 @@ Questions
     foo==1.2.3 sha256=abcdef
 
 * Commas or multiple querystring params for multiple hashes? I favor commas because they're shorter and easier for humans to make sense of. Only web developers know about multi-valued query string params, most uses won't be in URLs anyway, and even URLs don't have query string params in their fragments. Also, there's the pathological second-hash-is-easy-to-miss case of http://example.com/package-1.2.3.tar.gz#sha256=66e7e9fe1dc9b0e84596127c64e3205854293101&egg=subdir&subdirectory=subdir_path&sha256=bdb53baa90cf794d54092532b66cae259aa420ed.
+* The overarching principle of reqs files used to be that every line represented a valid pip commandline (`-i`, etc.). What transpired that led us to instead glom options after `#`? Can we deprecate the # stuff and re-adopt the original design? ::
+
+    foo==1.2.3 --sha256=abc123 --sha256=def456 --something=else
+    http://example.com/package-1.2.3.zip --egg=package --sha256=ghi789
+
+Then we regain synergies with the CLI: you don't have to learn 2 representations for things, and you can paste things back and force. Anything that's not already a commandline flag (--egg) could be added. We don't need to invent any new syntax. CLI flags have long-proven flexibility for representing a wide range of data. Multi-line spellings would be representable via \, a convention everyone already knows.
 
 Other
 `````
