@@ -17,6 +17,10 @@ Syntax
 
     foo==1.2.3#sha256=66e7e9fe1dc9b0e84596127c64e3205854293101,bdb53baa90cf794d54092532b66cae259aa420ed
 
+.. note::
+
+   Re-examine ``--sha256=abc123``, which might be more feasible now that [someone has rewritten the requirements parser](https://github.com/pypa/pip/pull/2537/). (1) It supports multi-line requirements, which is nice. (2) Jezdez suspects dstufft didn't know about that work when they agreed on the `#sha256` syntax. And (3) "I would assume that this would actually be a way for us to have less risk for overlap with backward compatible requirement parsing", whatever jezdez meant by that.
+
 Pros
 ````
 
@@ -44,7 +48,7 @@ Questions
                --sha256=def456 \
                --sha256=ghi789
     http://example.com/package-1.2.3.zip --egg=package --sha256=ghi789
-Then we regain synergies with the CLI: you don't have to learn 2 representations for things, and you can paste things back and forth. Anything that's not already a commandline flag (--egg) could be added. We don't need to invent any new syntax; CLI flags have long-proven flexibility for representing a wide range of data. Multi-line spellings would be representable via \, a convention everyone already knows.
+Then we regain synergies with the CLI: you don't have to learn 2 representations for things, and you can paste things back and forth. Anything that's not already a commandline flag (--egg) could be added. We don't need to invent any new syntax; CLI flags have long-proven flexibility for representing a wide range of data. Multi-line spellings would be representable via \\, a convention everyone already knows.
 
 Other
 `````
