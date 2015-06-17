@@ -20,31 +20,18 @@ Syntax
 
 .. note::
 
-   [Someone has rewritten the requirements parser](https://github.com/pypa/pip/pull/2537/) to support [multi-line requirements](https://github.com/pypa/pip/pull/2537/files#diff-e804de345dd8db5b181b697998b44ab9R157), so there's precedent for this. Jezdez suspects dstufft didn't know about that work when they agreed on the (previous) `#sha256` syntax.
+   `Someone has rewritten the requirements parser <https://github.com/pypa/pip/pull/2537/>`_ to support `multi-line requirements` <https://github.com/pypa/pip/pull/2537/files#diff-e804de345dd8db5b181b697998b44ab9R157>`_, so there's precedent for this. Jezdez suspects dstufft didn't know about that work when they agreed on the (previous) ``#sha256`` syntax.
 
 Pros
 ````
 
-* Can specify hash on the commandline::
+* Can specify hash on the commandline without having to learn anything new. CLI flags have long-proven flexibility for representing a wide range of data., even arbitrary boolean expressions, as in the case of the Unix ``find`` command.
 
     pip install SomePackage[PDF]==3.0 --sha256=abcdef OtherPackage==1.2 --sha256=bcdefa --sha256=cdefab
 
 .. note::
 
     See whether the commandline parser already supports package-associated options like this. If not, it doesn't need to go into the initial release.
-
-Questions
-`````````
-
-* Commas or multiple --sha256 options for multiple hashes? I slightly favor multiple options: fewer special cases.
-* The overarching principle of reqs files used to be that every line represented a valid pip commandline (`-i`, etc.). What transpired that led us to instead glom options after `#`? Can we deprecate the # stuff and re-adopt the original design? ::
-
-    foo==1.2.3 --sha256=abc123 --sha256=def456 --something=else
-    bar==4.5.6 --sha256=abc123 \
-               --sha256=def456 \
-               --sha256=ghi789
-    http://example.com/package-1.2.3.zip --egg=package --sha256=ghi789
-Then we regain synergies with the CLI: you don't have to learn 2 representations for things, and you can paste things back and forth. Anything that's not already a commandline flag (--egg) could be added. We don't need to invent any new syntax; CLI flags have long-proven flexibility for representing a wide range of data. Multi-line spellings would be representable via \\, a convention everyone already knows.
 
 Other
 `````
@@ -54,3 +41,17 @@ Other
 * "pip hash", like "peep hash", should exist. It's easy and useful. It should default to using the best-practice hash of the day: sha256 for now.
 * We'll use "standard" hex representations of hashes, not the crazy PEP 427 one from wheels. That way, people can use existing tools like openssl to compute hashes if they want.
 * Put "Watch out for setup_requires" in the docs.
+
+
+Implementation Plan
+-------------------
+First release
+`````````````
+* Secure Mode as described above
+* Support for --sha256 in requirements files
+* ``pip hash``
+
+Later
+`````
+* Support for --sha256 on the commandline. (This is complicated by the introduction of position-significant options. If we want to be consistent, making all arguments position-sensitive, we will break some edge cases, such as in ``pip install foo --pre bar``, in which --pre currently applies to both packages.
+* Possible ``pip freeze`` additions
