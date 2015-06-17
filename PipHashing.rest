@@ -25,7 +25,7 @@ Syntax
 Pros
 ````
 
-* Can specify hash on the commandline without having to learn anything new. CLI flags have long-proven flexibility for representing a wide range of data., even arbitrary boolean expressions, as in the case of the Unix ``find`` command.
+* Can specify hash on the commandline without having to learn anything new. CLI flags have long-proven flexibility for representing a wide range of data., even arbitrary boolean expressions, as in the case of the Unix ``find`` command. ::
 
     pip install SomePackage[PDF]==3.0 --sha256=abcdef OtherPackage==1.2 --sha256=bcdefa --sha256=cdefab
 
