@@ -15,32 +15,28 @@ Syntax
 
 ::
 
-    foo==1.2.3#sha256=66e7e9fe1dc9b0e84596127c64e3205854293101,bdb53baa90cf794d54092532b66cae259aa420ed
+    foo==1.2.3 --sha256=66e7e9fe1dc9b0e84596127c64e320585429310 \
+               --sha256=bdb53baa90cf794d54092532b66cae259aa420ed
 
 .. note::
 
-   Re-examine ``--sha256=abc123``, which might be more feasible now that [someone has rewritten the requirements parser](https://github.com/pypa/pip/pull/2537/). (1) It supports multi-line requirements, which is nice. (2) Jezdez suspects dstufft didn't know about that work when they agreed on the `#sha256` syntax. And (3) "I would assume that this would actually be a way for us to have less risk for overlap with backward compatible requirement parsing", whatever jezdez meant by that.
+   [Someone has rewritten the requirements parser](https://github.com/pypa/pip/pull/2537/) to support [multi-line requirements](https://github.com/pypa/pip/pull/2537/files#diff-e804de345dd8db5b181b697998b44ab9R157), so there's precedent for this. Jezdez suspects dstufft didn't know about that work when they agreed on the (previous) `#sha256` syntax.
 
 Pros
 ````
 
 * Can specify hash on the commandline::
 
-    pip install SomePackage[PDF]==3.0#sha256=abcdef OtherPackage==1.2#sha256=abcdef
+    pip install SomePackage[PDF]==3.0 --sha256=abcdef OtherPackage==1.2 --sha256=bcdefa --sha256=cdefab
 
-Cons
-````
+.. note::
 
-* A little hard to read. A space would be more readable than "#" in reqs files, but commandline parsing would be harder, or we'd have to require users to put quotes around hashed reqs, a la ``pip install 'foo==1.2.3 sha256=abcde' bar==4.5``.
+    See whether the commandline parser already supports package-associated options like this. If not, it doesn't need to go into the initial release.
 
 Questions
 `````````
 
-* Does ``subdirectory`` work with non-URLs at the moment: ``foo=1.2#subdirectory=bar``? If not, we'll have to extend the parser. In that case, I would like to consider replacing # with " " for non-URL reqs, for readability::
-
-    foo==1.2.3 sha256=abcdef
-
-* Commas or multiple querystring params for multiple hashes? I favor commas because they're shorter and easier for humans to make sense of. Only web developers know about multi-valued query string params, most uses won't be in URLs anyway, and even URLs don't have query string params in their fragments. Also, there's the pathological second-hash-is-easy-to-miss case of http://example.com/package-1.2.3.tar.gz#sha256=66e7e9fe1dc9b0e84596127c64e3205854293101&egg=subdir&subdirectory=subdir_path&sha256=bdb53baa90cf794d54092532b66cae259aa420ed.
+* Commas or multiple --sha256 options for multiple hashes? I slightly favor multiple options: fewer special cases.
 * The overarching principle of reqs files used to be that every line represented a valid pip commandline (`-i`, etc.). What transpired that led us to instead glom options after `#`? Can we deprecate the # stuff and re-adopt the original design? ::
 
     foo==1.2.3 --sha256=abc123 --sha256=def456 --something=else
