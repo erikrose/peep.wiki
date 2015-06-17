@@ -20,7 +20,7 @@ Syntax
 
 .. note::
 
-   `Someone has rewritten the requirements parser <https://github.com/pypa/pip/pull/2537/>`_ to support `multi-line requirements` <https://github.com/pypa/pip/pull/2537/files#diff-e804de345dd8db5b181b697998b44ab9R157>`_, so there's precedent for this. Jezdez suspects dstufft didn't know about that work when they agreed on the (previous) ``#sha256`` syntax.
+   `Someone has rewritten the requirements parser <https://github.com/pypa/pip/pull/2537/>`_ to support `multi-line requirements <https://github.com/pypa/pip/pull/2537/files#diff-e804de345dd8db5b181b697998b44ab9R157>`_, so there's precedent for this. Jezdez suspects dstufft didn't know about that work when they agreed on the (previous) ``#sha256`` syntax.
 
 Pros
 ````
