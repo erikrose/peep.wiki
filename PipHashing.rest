@@ -8,6 +8,7 @@ In Secure Mode...
 * Hashes are required for all requirements. This makes it failsafe; we can always add an option later to relax this if somebody wants to trust their internal server, for example.
 * --no-deps is on. Otherwise, untrusted code can come in as dependencies, and the hashes mean nothing. (We may be able to do even better than this: --no-deps just means we throw ImportErrors at runtime if a dependency is unsatisfied. A better behavior would be to notice a missing dependency and complain. In any case, the spirit of this bullet is to make sure nothing unhashed gets installed.)
 * Non-== reqs throw an error. Ideally, we would raise this error before installing anything, just to be prompt.
+* --egg is probably illegal, because it tells setuptools to go ahead and install dependencies itself, skipping pip's machinery.
 
 
 Syntax
