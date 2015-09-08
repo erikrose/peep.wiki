@@ -34,7 +34,7 @@ Pros
 
     See whether the commandline parser already supports package-associated options like this. If not, it doesn't need to go into the initial release.
 
-* There's room to commend the hashes. People do this in peep all the time: "This one's the wheel." "This is for the Windows binary." "This is the sdist."
+* There's room to comment the hashes. People do this in peep all the time: "This one's the wheel." "This is for the Windows binary." "This is the sdist."
 
 Other
 `````
