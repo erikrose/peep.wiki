@@ -1,3 +1,5 @@
+**Status:** Done for pip 8, in https://github.com/pypa/pip/pull/3137.
+
 Secure Mode
 -----------
 
