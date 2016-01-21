@@ -1,4 +1,4 @@
-**Status:** Released in pip 8. [Docs are here.](https://pip.readthedocs.org/en/stable/reference/pip_install/#hash-checking-mode)
+**Status:** Released in pip 8. `Docs are here. <https://pip.readthedocs.org/en/stable/reference/pip_install/#hash-checking-mode>`_
 
 Secure Mode
 -----------
