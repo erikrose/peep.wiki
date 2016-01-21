@@ -1,4 +1,4 @@
-**Status:** Done for pip 8, in https://github.com/pypa/pip/pull/3137.
+**Status:** -Done for pip 8, in https://github.com/pypa/pip/pull/3137.- Released in pip 8. [Docs are here.](https://pip.readthedocs.org/en/stable/reference/pip_install/#hash-checking-mode)
 
 Secure Mode
 -----------
