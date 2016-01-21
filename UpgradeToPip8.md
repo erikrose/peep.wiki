@@ -58,4 +58,4 @@ I'm really looking forward to not having peep break every time a new pip comes o
 
 Erik
 
-P.S. Many thanks to jezdez and dstufft for their reviews and support!
+P.S. Many thanks to jezdez and dstufft for their generous reviews and support!
