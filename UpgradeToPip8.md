@@ -3,7 +3,7 @@ pip 8 is out—and with it, my new [peep-equivalent hash verification support](h
 If you use pretend servers and just blow them away with every deploy, your job is easy. Otherwise, here's a way to do it without race conditions:
 
 1. Upgrade your projects to the newly released [peep 3.0](https://pypi.python.org/pypi/peep/) (which adds compatibility with pip 8, thanks to Ed Morley).
-2. Upgrade your servers to pip 8.
+2. Upgrade your servers to pip 8. (No privs on your server? Try [pipstrap](https://github.com/erikrose/pipstrap)!)
 3. Atomically, switch the format of your requirements files using `peep port` (in peep 2.5 and later), and start calling pip instead of peep from your deploy script.
 4. Delete peep from your project.
 
